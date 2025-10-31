@@ -1,0 +1,29 @@
+{
+  "name": "lit-newsdk-demo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "debug": "tsx src/debug-contract.ts",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@lit-protocol/access-control-conditions": "^8.0.0-beta.15",
+    "@lit-protocol/auth": "^8.0.0-beta.15",
+    "@lit-protocol/lit-client": "^8.0.0-beta.15",
+    "@lit-protocol/lit-node-client": "^7.4.0-beta.0",
+    "@types/node": "^24.3.1",
+    "@zerodev/ecdsa-validator": "^5.4.9",
+    "@zerodev/sdk": "^5.4.41",
+    "dotenv": "^17.2.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "viem": "^2.37.5"
+  }
+}
