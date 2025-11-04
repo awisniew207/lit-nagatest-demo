@@ -6,8 +6,21 @@
  */
 
 import { Account } from 'viem/accounts';
-import { LitNodeClient } from '@lit-protocol/lit-node-client';
 import { createAuthManager, storagePlugins } from '@lit-protocol/auth';
+import { createLitClient } from "@lit-protocol/lit-client";
+import { nagaTest } from "@lit-protocol/networks";
+
+// Singleton LitClient instance
+let litClientInstance: any = null;
+
+export async function getLitClient() {
+  if (!litClientInstance) {
+    litClientInstance = await createLitClient({
+      network: nagaTest,
+    });
+  }
+  return litClientInstance;
+}
 
 // This is the complete Auth Manager setup for production use
 export function createProductionAuthManager() {
@@ -25,10 +38,11 @@ export function createProductionAuthManager() {
 // Production-ready auth context creation
 export async function createProductionEoaAuthContext(
   account: Account,
-  litClient: LitNodeClient
 ) {
   console.log("🔑 Creating production Auth Manager and authentication context...");
-  
+
+  const litClient = await getLitClient();
+
   const authManager = createProductionAuthManager();
 
   const authContext = await authManager.createEoaAuthContext({
@@ -53,7 +67,7 @@ export async function createProductionEoaAuthContext(
 
 // Production decrypt function
 export async function productionDecrypt(
-  litClient: LitNodeClient,
+  litClient: any,
   encryptedData: any,
   accs: any,
   authContext: any

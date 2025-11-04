@@ -49,7 +49,7 @@ The naga-test network requires payment using test tokens. Get test tokens from t
 Optional: Enable auto-deposit in your `.env`:
 ```bash
 AUTO_DEPOSIT_ENABLED=true
-AUTO_DEPOSIT_AMOUNT_ETH=0.01
+AUTO_DEPOSIT_AMOUNT_TSTLPX=0.1
 ```
 
 ## Run the Demo

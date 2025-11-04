@@ -3,42 +3,40 @@ import { Account } from "viem/accounts";
 export async function setupPaymentManager(litClient: any, account: Account) {
   console.log("\n💰 Setting up Payment Manager for naga-test...");
   console.log("   Account:", account.address);
-  
+
   try {
     // Get PaymentManager instance
     const paymentManager = await litClient.getPaymentManager({
       account: account
     });
-    
+
     console.log("✅ Payment Manager instance created");
-    
+
     // Check current balance
     try {
       const balance = await paymentManager.getBalance({
         userAddress: account.address,
       });
-      console.log("💳 Current balance:", balance, "wei");
-      
-      // Convert wei to ETH for display
       const balanceInEth = Number(balance) / 1e18;
-      console.log("💳 Current balance:", balanceInEth.toFixed(6), "ETH");
-      
+
+      console.log("💳 Current balance:", balanceInEth.toFixed(6), "tstLPX");
+
       // Check for auto-deposit configuration
       const autoDepositEnabled = process.env.AUTO_DEPOSIT_ENABLED === "true";
-      const autoDepositAmount = process.env.AUTO_DEPOSIT_AMOUNT_ETH || "0.01";
-      
+      const autoDepositAmount = process.env.AUTO_DEPOSIT_AMOUNT_TSTLPX || "0.1";
+
       if (Number(balance) === 0) {
         console.log("\n⚠️  Balance is 0. You need to deposit funds to use naga-test.");
         console.log("💡 Visit the Chronicle Yellowstone Faucet: https://chronicle-yellowstone-faucet.getlit.dev/");
         console.log("💡 Get test tokens for your account:", account.address);
         
         if (autoDepositEnabled) {
-          console.log(`🚀 Auto-deposit enabled. Attempting to deposit ${autoDepositAmount} ETH...`);
+          console.log(`🚀 Auto-deposit enabled. Attempting to deposit ${autoDepositAmount} tstLPX...`);
           try {
             await depositFunds(paymentManager, autoDepositAmount);
           } catch (depositError) {
             console.error("❌ Auto-deposit failed:", depositError instanceof Error ? depositError.message : depositError);
-            console.log("💡 Make sure your account has ETH and visit the faucet first");
+            console.log("💡 Make sure your account has tstLPX and visit the faucet first");
           }
         } else {
           console.log("💡 To enable auto-deposit, set AUTO_DEPOSIT_ENABLED=true in .env");
@@ -57,7 +55,7 @@ export async function setupPaymentManager(litClient: any, account: Account) {
 }
 
 export async function depositFunds(paymentManager: any, amountInEth: string) {
-  console.log(`\n💰 Depositing ${amountInEth} ETH...`);
+  console.log(`\n💰 Depositing ${amountInEth} tstLPX...`);
   
   try {
     const result = await paymentManager.deposit({

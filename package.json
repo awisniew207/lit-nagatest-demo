@@ -14,10 +14,10 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@lit-protocol/access-control-conditions": "^8.0.0-beta.15",
-    "@lit-protocol/auth": "^8.0.0-beta.15",
-    "@lit-protocol/lit-client": "^8.0.0-beta.15",
-    "@lit-protocol/lit-node-client": "^7.4.0-beta.0",
+    "@lit-protocol/access-control-conditions": "8.0.2",
+    "@lit-protocol/auth": "8.1.2",
+    "@lit-protocol/lit-client": "8.2.3",
+    "@lit-protocol/networks": "^8.3.2",
     "@types/node": "^24.3.1",
     "@zerodev/ecdsa-validator": "^5.4.9",
     "@zerodev/sdk": "^5.4.41",
@@ -25,5 +25,10 @@
     "tsx": "^4.20.5",
     "typescript": "^5.9.2",
     "viem": "^2.37.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "@lit-protocol/networks": "8.3.2"
+    }
   }
 }

@@ -74,7 +74,7 @@ export function buildAccessControlConditions(fileIdentifier: string, contractAdd
   console.log("✅ Access control conditions created");
   console.log("   - Bob's wallet must own address:", bobAddress);
   console.log("   - On Ethereum network");
-  console.log("   - AND must have exactly 0 ETH on Yellowstone");*/
+  console.log("   - AND must have exactly 0 tstLPX on Yellowstone");*/
 
   const conditions = createAccBuilder()
   .unifiedAccs(rawCondition)

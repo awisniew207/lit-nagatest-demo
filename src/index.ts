@@ -16,7 +16,7 @@ import {
 import { nagaTest } from "@lit-protocol/networks";
 import { createLitClient } from "@lit-protocol/lit-client";
 import { createAccBuilder } from "@lit-protocol/access-control-conditions";
-import { setupPaymentManager } from "./paymentSetup";
+import { setupPaymentManager, depositFunds } from "./paymentSetup";
 
 dotenv.config();
 
@@ -70,8 +70,34 @@ async function main() {
   const litClient = await createLitClient({ network: nagaTest });
   console.log("✅ Connected to Lit Network (naga-test)\n");
   
-  // Setup Payment Manager for naga-test
+  // Setup Payment Manager for naga-test (Alice is the payer/sponsor)
   const paymentManager = await setupPaymentManager(litClient, alice);
+
+  // Top up Alice's balance to ensure she can sponsor Bob
+  const depositAmount = process.env.AUTO_DEPOSIT_AMOUNT_TSTLPX || "0.1";
+  console.log(`\n💰 Ensuring Alice has sufficient funds to sponsor Bob (${depositAmount} tstLPX)...`);
+  try {
+    await depositFunds(paymentManager, depositAmount);
+  } catch (error) {
+    console.log("⚠️  Deposit may have failed, but continuing:", error instanceof Error ? error.message : error);
+  }
+
+  // Setup payment delegation - Alice sponsors Bob's operations
+  console.log("\n💎 Setting up payment delegation...");
+
+  // Set spending restrictions
+  await paymentManager.setRestriction({
+    totalMaxPrice: '1000000000000000000', // 1 ETH limit
+    requestsPerPeriod: '100',
+    periodSeconds: '3600', // 1 hour
+  });
+  console.log("✅ Restrictions set");
+
+  // Delegate Bob to use Alice's funds
+  await paymentManager.delegatePaymentsBatch({
+    userAddresses: [bob.address],
+  });
+  console.log("✅ Bob delegated to use Alice's funds");
 
   const message = "Hello, my love! ❤️";
   const { dataOut, metadataOut } = await preProcess(message, "message", false);
@@ -144,7 +170,7 @@ const decryptedResponse = await litClient.decrypt({
   unifiedAccessControlConditions: accessControlConditions,
   authContext: authContext,
   chain: "ethereum",
-  userMaxPrice: 1000000000000000000n, // 1 ETH in wei as safety limit
+  userMaxPrice: 1000000000000000000n, // 1 tstLPX in wei as safety limit
 });
 //const postProcessData = postProcess(decryptedResponse.decryptedData, encryptedData.metadata, true);
 
